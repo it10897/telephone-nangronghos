@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>ระบบค้นหาหมายเลขโทรศัพท์ โรงพยาบาลนางรอง</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #f8fbf9;
+      --border: #dce6e0;
+      --ink: #132a21;
+      --muted: #52695e;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-light: #e6f4f1;
+      --brand-ink: #ffffff;
+      --accent: #1d4ed8;
+      --accent-light: #eff6ff;
+      --emergency: #b91c1c;
+      --emergency-light: #fef2f2;
+      --building-badge: #854d0e;
+      --building-bg: #fef9c3;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 42, 33, 0.07), 0 1px 2px rgba(15, 42, 33, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 42, 33, 0.08);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0d5c56 0%, #115e59 55%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: var(--space-6) var(--space-4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4);
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .header-logo {
+      height: 90px;
+      width: auto;
+      max-width: 100%;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .org-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .org-address {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-caption {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Direct / External Lines Grid */
+    .direct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-4);
+    }
+
+    .direct-card-title {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .direct-card.is-emergency {
+      border-color: #fecaca;
+      background: #fffafa;
+    }
+
+    .direct-card.is-emergency .direct-card-title {
+      color: var(--emergency);
+      border-bottom-color: #fee2e2;
+    }
+
+    .phone-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    a.phone-pill:hover {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .phone-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dashed currentColor;
+    }
+
+    .phone-link:hover {
+      opacity: 0.8;
+    }
+
+    .direct-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .direct-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .direct-item-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .direct-item-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .direct-card.is-emergency .direct-item-num {
+      color: var(--emergency);
+    }
+
+    /* Search & Menu Controls */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .search-controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .search-controls-row {
+        grid-template-columns: 1.6fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input,
+    .building-select {
+      width: 100%;
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+ transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input {
+      padding-left: 40px;
+      padding-right: 84px;
+    }
+
+    #search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus,
+    .building-select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      color: var(--ink);
+      background: var(--border);
+    }
+
+    .clear-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .clear-btn[hidden] {
+      display: none;
+    }
+
+    /* Building Filter Menu Pills */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .menu-tab {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-tab:hover {
+      background: var(--brand-light);
+      border-color: #99f6e4;
+      color: var(--brand-dark);
+    }
+
+    .menu-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .menu-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Directory Table */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .dir-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 620px;
+    }
+
+    .dir-table th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dir-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 15px;
+    }
+
+    .dir-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dir-table tbody tr:hover {
+      background: #f4faf7;
+    }
+
+    .col-ext {
+      width: 170px;
+    }
+
+    .col-floor {
+      width: 110px;
+    }
+
+    .col-building {
+      width: 260px;
+    }
+
+    .ext-cell-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ext-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border: 1px solid #b2ebe0;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-copy-ext {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-copy-ext:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--brand-dark);
+    }
+
+    .dept-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dept-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .building-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--building-badge);
+      background: var(--building-bg);
+      border: 1px solid #fde047;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .floor-text {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state-title {
+      margin: 0 0 var(--space-2) 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-state-desc {
+      margin: 0 0 var(--space-4) 0;
+      font-size: 14px;
+    }
+
+    .btn-reset {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: var(--surface-subtle);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    /* Admin Panel & Modals styling */
+    .admin-banner {
+      background: var(--accent-light);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .admin-banner[hidden] {
+      display: none;
+    }
+
+    .admin-banner-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1e40af;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-edit {
+      background: #eff6ff;
+      color: var(--accent);
+      border-color: #bfdbfe;
+    }
+
+    .btn-edit:hover {
+      background: #dbeafe;
+    }
+
+    .btn-delete {
+      background: #fef2f2;
+      color: var(--emergency);
+      border-color: #fecaca;
+    }
+
+    .btn-delete:hover {
+      background: #fee2e2;
+    }
+
+    .btn-add-new {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .btn-add-new:hover {
+      background: var(--brand-dark);
+    }
+
+    .col-actions {
+      width: 140px;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(19, 42, 33, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: var(--space-4);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-headline {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 var(--space-1);
+    }
+
+    .modal-close-btn:hover {
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: var(--space-6);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 520px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .modal-footer {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+      margin-top: var(--space-4);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    /* Toast style notification */
+    .toast-box {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.25s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .app-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000;
+        padding: 12px 0;
+      }
+
+      .org-subtitle,
+      .org-address {
+        color: #333333 !important;
+      }
+
+      .header-logo {
+        height: 60px;
+        filter: none;
+      }
+
+      .search-panel,
+      .btn-copy-ext,
+      .col-actions,
+      .row-actions,
+      #admin-toggle-btn,
+      #print-btn,
+      .modal-backdrop,
+      .toast-box {
+        display: none !important;
+      }
+
+      .container {
+        padding: 12px 0;
+        gap: 16px;
+      }
+
+      .card,
+      .table-card {
+        box-shadow: none;
+        border-color: #cccccc;
+      }
+
+      .dir-table th,
+      .dir-table td {
+        padding: 6px 8px;
+        font-size: 12.5px;
+      }
+
+      .dir-table tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <img src="data:image/png;base64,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" class="header-logo" alt="โลโก้โรงพยาบาลนางรอง">
+      <div class="header-text">
+        <div class="org-subtitle">กระทรวงสาธารณสุข • Ministry of Public Health</div>
+        <h1 class="app-title">หมายเลขโทรศัพท์โรงพยาบาลนางรอง</h1>
+        <p class="org-address">ที่ตั้ง 692 ถ.โชคชัย-เดชอุดม ต.นางรอง อ.นางรอง จ.บุรีรัมย์ 31110</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- สายตรงและคู่สายนอกโรงพยาบาล -->
+    <section aria-labelledby="direct-heading">
+      <div class="section-head">
+        <h2 id="direct-heading" class="section-title">เบอร์โทรศัพท์สายนอกและสายตรงหน่วยงาน</h2>
+      </div>
+      <div class="direct-grid">
+        <!-- 12 คู่สายนอก -->
+        <div class="card direct-card">
+          <h3 class="direct-card-title">เบอร์โรงพยาบาลนางรอง (12 คู่สายนอก)</h3>
+          <div class="phone-pill-grid">
+            <a href="tel:044633456" class="phone-pill">044-633456</a>
+            <a href="tel:044633462" class="phone-pill">044-633462</a>
+            <a href="tel:044633457" class="phone-pill">044-633457</a>
+            <a href="tel:044633463" class="phone-pill">044-633463</a>
+            <a href="tel:044633458" class="phone-pill">044-633458</a>
+            <a href="tel:044633464" class="phone-pill">044-633464</a>
+            <a href="tel:044633459" class="phone-pill">044-633459</a>
+            <a href="tel:044633465" class="phone-pill">044-633465</a>
+            <a href="tel:044633460" class="phone-pill">044-633460</a>
+            <a href="tel:044633467" class="phone-pill">044-633467</a>
+            <a href="tel:044633461" class="phone-pill">044-633461</a>
+            <a href="tel:044666049" class="phone-pill">044-666049</a>
+          </div>
+        </div>
+
+        <!-- สายตรงฉุกเฉิน & FAX -->
+        <div class="card direct-card is-emergency">
+          <h3 class="direct-card-title">สายตรงอุบัติเหตุฉุกเฉินและโทรสาร (FAX)</h3>
+          <div class="direct-list">
+            <div class="direct-item">
+              <span class="direct-item-label">สายตรงศูนย์อุบัติเหตุฉุกเฉิน (ER)</span>
+              <span class="direct-item-num"><a href="tel:0634737334" class="phone-link">063-4737334</a>, <a href="tel:0628649390" class="phone-link">062-8649390</a></span>
+            </div>
+            <div class="direct-item">
+              <span class="direct-item-label">สายตรงศูนย์นเรนทร</span>
+              <span class="direct-item-num"><a href="tel:1669" class="phone-link">1669</a></span>
+            </div>
+            <div class="direct-item">
+              <span class="direct-item-label">FAX. โรงพยาบาลนางรอง</span>
+              <span class="direct-item-num">044-633456-67 ต่อ 170</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- สายตรงคลินิกและงานบริการ -->
+        <div class="card direct-card">
+          <h3 class="direct-card-title">สายตรงคลินิกและหน่วยงานภายนอก</h3>
+          <div class="direct-list">
+            <div class="direct-item">
+              <span class="direct-item-label">สายตรงฝ่ายเภสัชกรรมชุมชน</span>
+              <span class="direct-item-num"><a href="tel:044631978" class="phone-link">044-631978</a></span>
+            </div>
+            <div class="direct-item">
+              <span class="direct-item-label">สายตรงงานประกันสังคม</span>
+              <span class="direct-item-num"><a href="tel:044631977" class="phone-link">044-631977</a></span>
+            </div>
+            <div class="direct-item">
+              <span class="direct-item-label">คลินิกหมอครอบครัวหนองตาหมู่</span>
+              <span class="direct-item-num"><a href="tel:044666033" class="phone-link">044-666033</a></span>
+            </div>
+            <div class="direct-item">
+              <span class="direct-item-label">คลินิกหมอครอบครัวนางรอง (อบต.นางรอง)</span>
+              <span class="direct-item-num"><a href="tel:044666049" class="phone-link">044-666049</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- เมนูค้นหาเบอร์โทรศัพท์ภายใน -->
+    <section class="search-panel" aria-labelledby="search-heading">
+      <div class="section-head" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div>
+          <h2 id="search-heading" class="section-title">ค้นหาเบอร์โทรศัพท์ภายในหน่วยงาน</h2>
+          <span class="section-caption">ค้นหาได้จากชื่อหน่วยงาน อาคาร ชั้น หรือหมายเลขภายใน</span>
+        </div>
+        <button type="button" id="admin-toggle-btn" class="btn-reset" style="background: var(--brand-light); color: var(--brand-dark); border-color: #b2ebe0; font-weight: 700; display: flex; align-items: center; gap: var(--space-1);">
+          ⚙️ จัดการข้อมูลหน่วยงาน
+        </button>
+      </div>
+
+      <!-- บาร์โหมดแอดมินสำหรับ เพิ่ม/สำรอง ข้อมูล -->
+      <div id="admin-banner" class="admin-banner" hidden>
+        <div class="admin-banner-text">
+          <span>⚙️ กำลังอยู่ในโหมดแก้ไขข้อมูล (บันทึกลงเครื่องคอมพิวเตอร์ของคุณอัตโนมัติ)</span>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="btn-show-add-modal" class="btn-action btn-add-new">
+            ➕ เพิ่มข้อมูลใหม่
+          </button>
+          <button type="button" id="btn-show-backup" class="btn-action btn-edit">
+            💾 สำรอง/นำเข้าข้อมูล (JSON)
+          </button>
+          <button type="button" id="btn-restore-default" class="btn-action btn-delete">
+            🔄 รีเซ็ตเป็นค่าเริ่มต้นโรงพยาบาล
+          </button>
+        </div>
+      </div>
+
+      <div class="search-controls-row">
+        <div class="field-group">
+          <label for="search-input" class="field-label">คำค้นหา (ชื่อหน่วยงาน / เบอร์ภายใน / ผู้รับผิดชอบ)</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="พิมพ์ชื่อหน่วยงาน หรือหมายเลขภายใน เช่น 101, ห้องคลอด, เภสัชกรรม, ER..."
+              autocomplete="off"
+            >
+            <button type="button" id="clear-search-btn" class="clear-btn" hidden>ล้างคำค้น</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="building-select" class="field-label">เลือกหมวดหมู่อาคาร / กลุ่มงาน</label>
+          <select id="building-select" class="building-select">
+            <option value="ALL">แสดงทุกอาคารและหน่วยงานทั้งหมด</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">เมนูเลือกอาคารด่วน</span>
+        <div id="building-tabs" class="menu-tabs" role="tablist" aria-label="กรองตามอาคาร"></div>
+      </div>
+    </section>
+
+    <!-- ตารางแสดงเบอร์โทรหน่วยงาน -->
+    <section aria-labelledby="directory-list-heading">
+      <div class="section-head" style="align-items: center;">
+        <h2 id="directory-list-heading" class="section-title">รายชื่อหน่วยงานและหมายเลขโทรศัพท์ภายใน</h2>
+        <button type="button" id="print-btn" class="btn-reset" style="font-size: 13.5px; padding: 6px 12px;">
+          🖨️ พิมพ์รายชื่อ
+        </button>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table class="dir-table" id="directory-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-ext">หมายเลขภายใน</th>
+                <th scope="col">หน่วยงาน / ห้องตรวจ / บริการ</th>
+                <th scope="col" class="col-building">อาคาร / หมวดหมู่</th>
+                <th scope="col" class="col-floor">ชั้น</th>
+                <th scope="col" class="col-actions" id="table-th-actions" hidden>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="directory-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">ไม่พบข้อมูลเบอร์โทรศัพท์ที่ตรงกับคำค้นหา</p>
+          <p class="empty-state-desc">กรุณาลองเปลี่ยนคำค้นหา หรือเลือกดูข้อมูลจากทุกอาคาร</p>
+          <button type="button" id="reset-all-btn" class="btn-reset">แสดงข้อมูลทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal เพิ่ม/แก้ไขข้อมูล -->
+    <div id="data-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-headline">เพิ่มข้อมูลหน่วยงานใหม่</h3>
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="ปิดหน้าต่าง">&times;</button>
+        </div>
+        <form id="data-form" class="modal-body">
+          <input type="hidden" id="form-id" value="">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="form-ext" class="field-label">หมายเลขภายใน <span style="color: var(--emergency)">*</span></label>
+              <input type="text" id="form-ext" class="search-input" style="padding-left: 14px;" placeholder="เช่น 101 หรือ 314/315" required>
+            </div>
+            <div class="field-group">
+              <label for="form-dept" class="field-label">ชื่อหน่วยงาน / ห้องตรวจ / บริการ <span style="color: var(--emergency)">*</span></label>
+              <input type="text" id="form-dept" class="search-input" style="padding-left: 14px;" placeholder="เช่น ห้องผ่าตัด, จุดซักฟอก" required>
+            </div>
+            <div class="field-group">
+              <label for="form-building" class="field-label">อาคาร / หมวดหมู่ <span style="color: var(--emergency)">*</span></label>
+              <input type="text" id="form-building" list="building-datalist" class="search-input" style="padding-left: 14px;" placeholder="เช่น ตึกสกล" required>
+              <datalist id="building-datalist"></datalist>
+            </div>
+            <div class="field-group">
+              <label for="form-floor" class="field-label">ชั้น</label>
+              <input type="text" id="form-floor" class="search-input" style="padding-left: 14px;" placeholder="เช่น ชั้น 1, ชั้นที่ 2 หรือ -">
+            </div>
+            <div class="field-group span-2">
+              <label for="form-note" class="field-label">หมายเหตุเพิ่มเติม / เบอร์มือถือสายตรง (ถ้ามี)</label>
+              <input type="text" id="form-note" class="search-input" style="padding-left: 14px;" placeholder="เช่น เบอร์มือถือ/สายตรง: 095-3065337">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="modal-cancel-btn" class="btn-reset">ยกเลิก</button>
+            <button type="submit" class="btn-reset" style="background: var(--brand); color: white; border-color: var(--brand);">บันทึกข้อมูล</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal สำรอง/นำเข้าข้อมูล (JSON) -->
+    <div id="backup-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="backup-modal-title" class="modal-headline">สำรองและนำเข้าข้อมูล (JSON)</h3>
+          <button type="button" class="modal-close-btn" id="backup-close-btn" aria-label="ปิดหน้าต่าง">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 14px; margin: 0 0 10px 0; color: var(--muted); line-height: 1.5;">
+            คุณสามารถคัดลอกรหัสข้อความด้านล่างนี้เพื่อนำไปสำรองข้อมูลเก็บไว้ หรือนำรหัสที่เคยสำรองไว้มาวางเพื่อกู้คืน/นำเข้าข้อมูลในคอมพิวเตอร์เครื่องอื่นได้
+          </p>
+          <textarea id="backup-textarea" class="search-input" style="height: 160px; font-family: monospace; font-size: 11px; padding: 10px; resize: vertical;" placeholder="วางรหัสสำรองข้อมูลที่นี่..."></textarea>
+          <div id="backup-alert" style="font-size: 13.5px; display: none; padding: 10px; border-radius: var(--radius-sm); margin-top: 10px; font-weight: 600;"></div>
+          <div class="modal-footer" style="margin-top: var(--space-4); padding-top: var(--space-4); flex-wrap: wrap;">
+            <button type="button" id="btn-download-json" class="btn-reset">⬇️ ดาวน์โหลด directory.json</button>
+            <button type="button" id="btn-copy-backup" class="btn-reset" style="background: var(--accent-light); color: var(--accent); border-color: #bfdbfe;">คัดลอกรหัสสำรองข้อมูล</button>
+            <button type="button" id="btn-import-backup" class="btn-reset" style="background: var(--brand); color: white; border-color: var(--brand);">นำเข้าข้อมูลจากรหัสด้านบน</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal ยืนยันรหัสผ่านแอดมิน -->
+    <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="modal-card" style="max-width: 400px;">
+        <div class="modal-header">
+          <h3 id="auth-modal-title" class="modal-headline">เข้าสู่โหมดจัดการข้อมูล</h3>
+          <button type="button" class="modal-close-btn" id="auth-close-btn" aria-label="ปิดหน้าต่าง">&times;</button>
+        </div>
+        <form id="auth-form" class="modal-body">
+          <div class="field-group">
+            <label for="auth-passcode" class="field-label">กรุณากรอกรหัสผ่านผู้ดูแลระบบ</label>
+            <input type="password" id="auth-passcode" class="search-input" style="padding-left: 14px; padding-right: 14px;" placeholder="รหัสผ่าน" required autocomplete="current-password">
+            <span id="auth-error" style="font-size: 13px; color: var(--emergency); font-weight: 600;" hidden>รหัสผ่านไม่ถูกต้อง</span>
+          </div>
+          <div class="modal-footer" style="margin-top: 0;">
+            <button type="button" id="auth-cancel-btn" class="btn-reset">ยกเลิก</button>
+            <button type="submit" class="btn-reset" style="background: var(--brand); color: white; border-color: var(--brand);">ยืนยัน</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast alerts -->
+    <div id="toast-notif" class="toast-box" role="status" aria-live="polite" style="display: none;">
+      <span id="toast-text">ทำรายการสำเร็จ</span>
+    </div>
+
+    <footer class="app-footer" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1); justify-content: center; padding-bottom: var(--space-6);">
+      <div>โรงพยาบาลนางรอง 692 ถ.โชคชัย-เดชอุดม อ.นางรอง จ.บุรีรัมย์ 31110 • ผลิตโดย งานประชาสัมพันธ์ โรงพยาบาลนางรอง</div>
+      <div style="font-weight: 600; color: var(--muted); margin-top: 4px;">จัดทำโดย IT RACHAN • Version 2.2.0</div>
+    </footer>
+
+  </main>
+
+  <script>
+    const INITIAL_DIRECTORY_DATA = [
+      // อาคารผู้ป่วยนอกและบำบัดรักษา (แผ่นที่ 1)
+      { ext: "0", dept: "งานประชาสัมพันธ์", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "300", dept: "ศูนย์เปล", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "301", dept: "เวชระเบียน/ศูนย์รับผู้ป่วยใน", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "362", dept: "เวชระเบียน/งานประกันสุขภาพ", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "303", dept: "กายภาพบำบัด", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "309", dept: "ศัลยกรรมกระดูกและข้อ(1)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "314/315", dept: "ห้องตรวจศัลยกรรม(8,9)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "319", dept: "ตรวจกุมารเวชกรรม(13)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "319", dept: "ห้องฉีดยา/EKG(บ)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "320", dept: "ห้องวิสัญญี(14)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "321", dept: "ศัลยกรรมทางเดินปัสสาวะ(15)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "448", dept: "กิจกรรมบำบัด", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 1" },
+      { ext: "322/323", dept: "เคาท์เตอร์ทันตกรรม", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "325", dept: "ห้องเก็บเงินทันตกรรม", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "339", dept: "เลขางานทันตกรรม(จิตติมา)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "439", dept: "ห้องทันตาภิบาล/วิชาการ", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "444", dept: "ห้องรองผอ.กลุ่มภารกิจด้านทันตกรรม(ทพญ.นันทิยา)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "464", dept: "ห้องประชุมย่อยทันตกรรม", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "327", dept: "Supply ทันตกรรม", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "333", dept: "Bacteria Lab", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "334", dept: "จุดรับ-ส่ง ตรวจชิ้นเนื้อ Lab นอก", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "336", dept: "หัวหน้าLab", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "338", dept: "ห้องปฏิบัติการวิจัย Lab", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "341", dept: "Lab (เจาะเลือด)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 2" },
+      { ext: "342", dept: "Conference ICU", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 3" },
+      { ext: "343/344", dept: "Nurstation ICU", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 3" },
+      { ext: "345,347", dept: "ไตเทียม(ฟอกเลือด)", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 3" },
+      { ext: "349", dept: "ห้องCKD Clinic+CAPD", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 3" },
+      { ext: "350", dept: "ห้อง พญ.กุลลดา", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 3" },
+      { ext: "354", dept: "ห้องทำงานวิสัญญี", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 4" },
+      { ext: "355,358", dept: "ห้องทำงานผ่าตัด", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 4" },
+      { ext: "356", dept: "ห้องหัวหน้าผ่าตัด", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 4" },
+      { ext: "359", dept: "ห้องหัวหน้าวิสัญญี", building: "อาคารผู้ป่วยนอกและบำบัดรักษา", floor: "ชั้นที่ 4" },
+
+      // อาคารผู้ป่วยนอกและบำบัดรักษา 2 (แผ่นที่ 2)
+      { ext: "476,477", dept: "ห้องเก็บเงินผู้ป่วยนอก/ใน ห้องจ่ายยา", building: "อาคารผู้ป่วยนอกและบำบัดรักษา 2", floor: "-" },
+      { ext: "478", dept: "ANC ฝากครรภ์", building: "อาคารผู้ป่วยนอกและบำบัดรักษา 2", floor: "-" },
+      { ext: "479", dept: "คลินิกสูตินรีเวชกรรม", building: "อาคารผู้ป่วยนอกและบำบัดรักษา 2", floor: "-" },
+
+      // ระหว่างตึก OPD&ER (แผ่นที่ 2)
+      { ext: "482", dept: "ห้องตรวจ 22 เจาะเลือด", building: "ระหว่างตึก OPD&ER", floor: "-" },
+      { ext: "483,484", dept: "ห้องตรวจ 23 พยาบาลให้คำปรึกษา (วันจันทร์ ARV/วันอังคาร TB, จ-ศ คลินิกวัยรุ่น)", building: "ระหว่างตึก OPD&ER", floor: "-" },
+
+      // ตึกสงฆ์ (แผ่นที่ 2)
+      { ext: "551/552", dept: "สงฆ์บน", building: "ตึกสงฆ์", floor: "-" },
+      { ext: "553/554", dept: "สงฆ์ล่าง (ศูนย์ประคับประคอง)", building: "ตึกสงฆ์", floor: "-" },
+
+      // อาคารแม่และเด็ก (แผ่นที่ 2)
+      { ext: "435,436,437", dept: "ห้องคลอด", building: "อาคารแม่และเด็ก", floor: "-" },
+      { ext: "560", dept: "ศูนย์เครื่องมือแพทย์", note: "เบอร์มือถือ/สายตรง: 095-3065337", building: "อาคารแม่และเด็ก", floor: "-" },
+      { ext: "369", dept: "NICU (หออภิบาลทารกและเด็กวิกฤต)", building: "อาคารแม่และเด็ก", floor: "-" },
+      { ext: "443", dept: "NICU", building: "อาคารแม่และเด็ก", floor: "ชั้น 2" },
+      { ext: "594", dept: "คลินิกนมแม่", building: "อาคารแม่และเด็ก", floor: "ชั้น 3" },
+      { ext: "596,597", dept: "สูตินรีเวชกรรม งานหลังคลอด", building: "อาคารแม่และเด็ก", floor: "ชั้น 3" },
+      { ext: "598,599", dept: "RCU โรคระบบทางเดินหายใจ", building: "อาคารแม่และเด็ก", floor: "ชั้น 4" },
+      { ext: "599", dept: "Cohort ward", building: "อาคารแม่และเด็ก", floor: "ชั้น 4" },
+
+      // อาคาร 4 (ศัลยกรรม 114 เตียง) (แผ่นที่ 2)
+      { ext: "400,401", dept: "หอผู้ป่วยศัลยกรรมกระดูกและข้อ", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 1" },
+      { ext: "403,404", dept: "หอผู้ป่วยศัลยกรรมหญิง", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 2" },
+      { ext: "406,407", dept: "หอผู้ป่วยศัลยกรรมชาย", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 3" },
+      { ext: "409", dept: "ห้องทำงานศัลยกรรมชาย", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 3" },
+      { ext: "410,411", dept: "หอผู้ป่วยศัลยกรรม", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 4" },
+      { ext: "413,414,415", dept: "หอผู้ป่วยพิเศษศัลยกรรมกระดูกและข้อ", building: "อาคาร 4 (ศัลยกรรม 114 เตียง)", floor: "ชั้น 5" },
+
+      // อาคาร 5 (อายุรกรรม 114 เตียง) (แผ่นที่ 2)
+      { ext: "416,417", dept: "หอผู้ป่วยอายุรกรรมชาย", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 1" },
+      { ext: "419,420", dept: "หอผู้ป่วยอายุรกรรมหญิง", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 2" },
+      { ext: "421,434", dept: "หอผู้ป่วยโรคหลอดเลือดสมอง", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 3" },
+      { ext: "422,423", dept: "หอผู้ป่วย ตา หู คอ จมูก", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 3" },
+      { ext: "425,426", dept: "หอผู้ป่วยเคมีบำบัด/หอผู้ป่วยพิเศษ", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 4" },
+      { ext: "428,429", dept: "หอผู้ป่วยพิเศษอายุรกรรม", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 5" },
+      { ext: "431,432", dept: "หอผู้ป่วยพิเศษอายุรกรรม", building: "อาคาร 5 (อายุรกรรม 114 เตียง)", floor: "ชั้น 6" },
+
+      // อาคารเภสัชกรรม (แผ่นที่ 3)
+      { ext: "450,452", dept: "ห้องจ่ายยาใน IPD", building: "อาคารเภสัชกรรม", floor: "ชั้น 1" },
+      { ext: "455", dept: "การเงิน IPD/OPD", building: "อาคารเภสัชกรรม", floor: "ชั้น 1" },
+      { ext: "470,471,472", dept: "ห้องจ่ายยานอก OPD", building: "อาคารเภสัชกรรม", floor: "-" },
+      { ext: "269", dept: "ตรวจสอบสิทธิ์งานประกัน (น)", building: "อาคารเภสัชกรรม", floor: "-" },
+      { ext: "457,458", dept: "ห้องผลิตยา", building: "อาคารเภสัชกรรม", floor: "ชั้น 2" },
+      { ext: "278", dept: "ห้องทำงานคุณทัศนีย์", building: "อาคารเภสัชกรรม", floor: "ชั้น 3" },
+      { ext: "280", dept: "งานควบคุมและป้องกันการติดเชื้อ", building: "อาคารเภสัชกรรม", floor: "ชั้น 3" },
+      { ext: "552", dept: "กลุ่มงานวิจัยและพัฒนาทางการพยาบาล", building: "อาคารเภสัชกรรม", floor: "ชั้น 3" },
+      { ext: "465", dept: "DIS,วิชาการ(ภ.กวาง)", building: "อาคารเภสัชกรรม", floor: "ชั้น 4" },
+      { ext: "466", dept: "จัดซื้อ,ธุรการเภสัช(ภ.นุ่ม)", building: "อาคารเภสัชกรรม", floor: "ชั้น 4" },
+      { ext: "467", dept: "คุ้มครองผู้บริโภค(ภ.น้อย)", building: "อาคารเภสัชกรรม", floor: "ชั้น 4" },
+      { ext: "468", dept: "หัวหน้างานเภสัช(ภ.ปู)", building: "อาคารเภสัชกรรม", floor: "ชั้น 4" },
+      { ext: "469", dept: "ห้องประชุมชลพฤกษ์", building: "อาคารเภสัชกรรม", floor: "ชั้น 4" },
+
+      // ตึกสกล (แผ่นที่ 3)
+      { ext: "541", dept: "หอผู้ป่วยบุญประสงค์", building: "ตึกสกล", floor: "ชั้น 1" },
+      { ext: "543", dept: "กระตุ้นพัฒนาการเด็ก", building: "ตึกสกล", floor: "ชั้น 2" },
+      { ext: "545,546", dept: "หอผู้ป่วยกุมารเวชกรรม", building: "ตึกสกล", floor: "ชั้น 2" },
+      { ext: "547,548", dept: "หอผู้ป่วยพิเศษกุมารเวชกรรม", building: "ตึกสกล", floor: "ชั้น 3" },
+      { ext: "549,550", dept: "หอผู้ป่วยพิเศษกุมารเวชกรรม", building: "ตึกสกล", floor: "ชั้น 4" },
+
+      // ตึกอุบัติเหตุและฉุกเฉิน (แผ่นที่ 3)
+      { ext: "501,502", dept: "EMS", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "503,504", dept: "ER", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "505,506", dept: "ห้องตรวจ ER", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "507", dept: "ห้อง EMS / ผู้ป่วยสีแดง", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "511", dept: "ห้องทำงานคุณมาลีวัลย์", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "515", dept: "ศูนย์เปล", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "517,518", dept: "X-Ray (ทำงานเจ้าหน้าที่)", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "519", dept: "ห้องรังสีแพทย์", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "361", dept: "ศูนย์เอ็กซเรย์คอมพิวเตอร์", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 1" },
+      { ext: "513", dept: "งานยุทธศาสตร์และแผนงานโครงการ", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "522", dept: "เวชกรรมสังคม (ดร.จุ๋ม)", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "523", dept: "งานพัฒนาระบบปฐมภูมิและสนับสนุนเครือข่าย", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "526", dept: "งานป้องกันควบคุมโรค", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "528", dept: "งานส่งเสริม", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "530", dept: "ห้องประชุมวัชรารักษ์", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "535,536", dept: "ศูนย์คุณภาพ", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+      { ext: "537", dept: "ห้องทำงานคุณเพชรรัตน์", building: "ตึกอุบัติเหตุและฉุกเฉิน", floor: "ชั้นที่ 2" },
+
+      // อาคารผู้ป่วยนอกและอำนวยการ (แผ่นที่ 4 และ 6)
+      { ext: "179,500", dept: "งานประชาสัมพันธ์", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "101", dept: "งานเวชสถิติ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "102", dept: "งานเวชระเบียน/ศูนย์รับผู้ป่วยใน", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "103", dept: "งานประกันสุขภาพ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "104", dept: "การเงิน", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "105,106", dept: "ห้องจ่ายยา", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "109", dept: "ห้องตรวจโรคทั่วไป(1)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "110", dept: "ห้องตรวจโรคทั่วไป(2)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "111", dept: "ห้องตรวจอายุรกรรม(3)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "112", dept: "ห้องตรวจอายุรกรรม(4)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "113", dept: "ห้องตรวจอายุรกรรม(5)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "114", dept: "ห้องตรวจอายุรกรรม(6)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "113", dept: "พุธ,ศุกร์ IMC (หลอดเลือดสมอง)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "115", dept: "ความดัน/เบาหวาน(7)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "116", dept: "ความดัน/เบาหวาน(8)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "117", dept: "EKG(9)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "118", dept: "ห้องปรึกษาสุขภาพ(10)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "119", dept: "เจาะเลือด(11)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "120", dept: "ห้องหัตถการ/ฉีดยา(12)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "121", dept: "ตรวจสมรรถภาพหัวใจ(13)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "178", dept: "จุดคัดกรอง/จองห้องพิเศษ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "181", dept: "คุณจิรวรรณ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "182", dept: "ศูนย์เปล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 1" },
+      { ext: "122", dept: "สุขภาพดิจิทัล(ภาคภูมิ)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 2" },
+      { ext: "123", dept: "งานเทคโนโลยีสารสนเทศ IT(พิชาภพ)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 2" },
+      { ext: "128", dept: "คลินิกประกันสังคม/ศูนย์ตรวจสุขภาพ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 2" },
+      { ext: "136,138", dept: "ห้องตรวจจักษุ(ตา)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 3" },
+      { ext: "139", dept: "ธนาคารเลือด/บริจาคเลือด", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 3" },
+      { ext: "140", dept: "จุลชีววิทยา(เพาะเชื้อแบคทีเรีย)", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 3" },
+      { ext: "144,145", dept: "ชีวโมเลกุล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 3" },
+      { ext: "146,147", dept: "ห้องตรวจ หู คอ จมูก", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 3" },
+      { ext: "149", dept: "ห้องผู้อำนวยการโรงพยาบาล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "150", dept: "งานเลขานุการ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "151", dept: "รองผู้อำนวยการฝ่ายบริหาร", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "152", dept: "รองผู้อำนวยการฝ่ายการแพทย์", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "153", dept: "นิติการ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "154", dept: "หัวหน้ากลุ่มงานบริหารทั่วไป", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "155,156", dept: "งานธุรการ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "157,158", dept: "องค์กรแพทย์", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "159", dept: "รองผู้อำนวยการกลุ่มการพยาบาล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "160", dept: "งานพัฒนาทรัพยากรบุคคล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "162,163", dept: "งานทรัพยากรบุคคล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "164,165", dept: "งานพัสดุ", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "168,169", dept: "งานการเงิน", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "170", dept: "FAX.โรงพยาบาล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "173", dept: "งานบัญชี", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "174", dept: "กลุ่มการพยาบาล", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 4" },
+      { ext: "176", dept: "ห้องประชุมศรีนางรอง", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 5" },
+      { ext: "177", dept: "งานเวชนิทัศน์และโสตทัศนศึกษา", building: "อาคารผู้ป่วยนอกและอำนวยการ", floor: "ชั้นที่ 5" },
+
+      // งานบริการอื่นๆ (แผ่นที่ 5 และ 6)
+      { ext: "260", dept: "Home ward (การดูแลผู้ป่วยในบ้าน)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "261", dept: "MRI (หลังตึกเภสัช)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "266", dept: "งานเยี่ยมบ้าน (HHC,LTC)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "270", dept: "นักจิตวิทยา", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "271", dept: "งานจิตเวช/ใกล้ใจ/ยาเสพติด", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "272,561", dept: "คลังพัสดุกลาง(ข้างแผนไทย)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "274", dept: "คลังยา", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "276,277", dept: "งานแพทย์แผนไทย/แผนจีน", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "286", dept: "คลินิกฟ้าใส", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "287", dept: "งานเยี่ยมบ้าน (จิตเวช)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "539", dept: "คลินิกประเมินพัฒนาการเด็ก", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "540", dept: "สังคมสงเคราะห์", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "555", dept: "คลังพัสดุ", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "557,558", dept: "งานพาหนะ", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "559", dept: "งานสนามและสวนหย่อม", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "566", dept: "อาชีวเวชกรรม", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "567", dept: "ไตเทียม2 บุรีวัฒน์", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "571", dept: "งานประกันสุขภาพ", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "572,573", dept: "คลังยา,คลังยา(สำนักงาน)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "574", dept: "จ่ายกลาง(Sterile)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "575", dept: "จ่ายกลาง(ห้องอุปกรณ์)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "576", dept: "จ่ายกลาง(ห้องสำนักงาน)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "578", dept: "ซักฟอก", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "579", dept: "ซ่อมบำรุง/บำบัดน้ำเสีย/บริการน้ำดื่ม", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "580", dept: "ซ่อมบำรุง(คุณชาตรี)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "581", dept: "ห้องยาปราศจากเชื้อ", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "582", dept: "ห้องเตรียมยาปราศจากเชื้อ", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "583", dept: "โรงครัวชั้นบน", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "584", dept: "โรงครัวชั้นล่าง", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "585", dept: "ป้อมยาม 1 (หน้า รพ.)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "586", dept: "ป้อมยาม 2 (บ้านพักเจ้าหน้าที่)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "587", dept: "ป้อมยาม 3 (ข้าง รพ.)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "588", dept: "ป้อมยาม 4 (หน้าตึกผู้ป่วยนอก)", building: "งานบริการอื่นๆ", floor: "-" },
+      { ext: "199", dept: "ห้องสแกนชาร์ท", building: "งานบริการอื่นๆ", floor: "-" }
+    ];
+
+    // Configuration
+    const ADMIN_PASSCODE = "nangrong2026"; // เปลี่ยนรหัสผ่านผู้ดูแลระบบได้ที่นี่
+    const DATA_VERSION = "2.2.1";
+    const STORAGE_KEY = "NANG_RONG_HOSPITAL_DIR_V2";
+    const STORAGE_VERSION_KEY = "NANG_RONG_HOSPITAL_DIR_VER";
+    const STORAGE_EDITED_KEY = "NANG_RONG_HOSPITAL_DIR_EDITED";
+
+    // State Variables
+    let DIRECTORY_DATA = [];
+    let isAdminMode = false;
+    let activeBuilding = "ALL";
+    let searchQuery = "";
+
+    // Elements
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const buildingSelect = document.getElementById("building-select");
+    const buildingTabs = document.getElementById("building-tabs");
+    const tbody = document.getElementById("directory-tbody");
+    const tableEl = document.getElementById("directory-table");
+    const tableThActions = document.getElementById("table-th-actions");
+    const emptyState = document.getElementById("empty-state");
+    const resetAllBtn = document.getElementById("reset-all-btn");
+
+    // Admin Elements
+    const adminToggleBtn = document.getElementById("admin-toggle-btn");
+    const adminBanner = document.getElementById("admin-banner");
+    const btnShowAddModal = document.getElementById("btn-show-add-modal");
+    const btnShowBackup = document.getElementById("btn-show-backup");
+    const btnRestoreDefault = document.getElementById("btn-restore-default");
+
+    // Modals
+    const dataModal = document.getElementById("data-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const dataForm = document.getElementById("data-form");
+    const formId = document.getElementById("form-id");
+    const formExt = document.getElementById("form-ext");
+    const formDept = document.getElementById("form-dept");
+    const formBuilding = document.getElementById("form-building");
+    const formFloor = document.getElementById("form-floor");
+    const formNote = document.getElementById("form-note");
+    const buildingDatalist = document.getElementById("building-datalist");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const modalCancelBtn = document.getElementById("modal-cancel-btn");
+
+    // Backup Modals
+    const backupModal = document.getElementById("backup-modal");
+    const backupTextarea = document.getElementById("backup-textarea");
+    const backupAlert = document.getElementById("backup-alert");
+    const btnDownloadJson = document.getElementById("btn-download-json");
+    const btnCopyBackup = document.getElementById("btn-copy-backup");
+    const btnImportBackup = document.getElementById("btn-import-backup");
+    const backupCloseBtn = document.getElementById("backup-close-btn");
+
+    // Auth Modal & Print
+    const authModal = document.getElementById("auth-modal");
+    const authForm = document.getElementById("auth-form");
+    const authPasscode = document.getElementById("auth-passcode");
+    const authError = document.getElementById("auth-error");
+    const authCloseBtn = document.getElementById("auth-close-btn");
+    const authCancelBtn = document.getElementById("auth-cancel-btn");
+    const printBtn = document.getElementById("print-btn");
+
+    // Toast
+    const toastNotif = document.getElementById("toast-notif");
+    const toastText = document.getElementById("toast-text");
+
+    function normalizeItems(items) {
+      return items.map((item, index) => ({
+        id: item.id || ('item_' + Date.now() + '_' + index + '_' + Math.random().toString(36).substr(2, 5)),
+        ext: String(item.ext || ""),
+        dept: String(item.dept || ""),
+        building: String(item.building || ""),
+        floor: String(item.floor || "-"),
+        ...(item.note ? { note: String(item.note) } : {})
+      }));
+    }
+
+    // Load initial data (supports central directory.json with fallback to INITIAL_DIRECTORY_DATA)
+    async function loadData(forceDefault = false) {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const storedVer = localStorage.getItem(STORAGE_VERSION_KEY);
+        const hasLocalEdits = localStorage.getItem(STORAGE_EDITED_KEY) === "1";
+
+        if (!forceDefault && stored && (hasLocalEdits || storedVer === DATA_VERSION)) {
+          DIRECTORY_DATA = JSON.parse(stored);
+          return;
+        }
+
+        let sourceData = INITIAL_DIRECTORY_DATA;
+        if (window.location.protocol.startsWith("http")) {
+          try {
+            const res = await fetch(`./directory.json?v=${encodeURIComponent(DATA_VERSION)}`, { cache: "no-store" });
+            if (res.ok) {
+              const json = await res.json();
+              if (Array.isArray(json) && json.length > 0) {
+                sourceData = json;
+              }
+            }
+          } catch (fetchErr) {
+            console.warn("Using embedded directory data:", fetchErr);
+          }
+        }
+
+        DIRECTORY_DATA = normalizeItems(sourceData);
+        saveData(false);
+      } catch (e) {
+        console.error("Local storage error:", e);
+        DIRECTORY_DATA = normalizeItems(INITIAL_DIRECTORY_DATA);
+      }
+    }
+
+    // Save Data
+    function saveData(markEdited = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DIRECTORY_DATA));
+        localStorage.setItem(STORAGE_VERSION_KEY, DATA_VERSION);
+        if (markEdited) {
+          localStorage.setItem(STORAGE_EDITED_KEY, "1");
+        } else {
+          localStorage.removeItem(STORAGE_EDITED_KEY);
+        }
+      } catch (e) {
+        console.error("Local storage saving failed:", e);
+      }
+    }
+
+    let toastTimer = null;
+
+    function showToast(text, duration = 3000) {
+      toastText.textContent = text;
+      toastNotif.style.display = "flex";
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(() => {
+        toastNotif.style.display = "none";
+        toastTimer = null;
+      }, duration);
+    }
+
+    function formatNoteHtml(note) {
+      const escaped = escapeHtml(note);
+      return escaped.replace(/(0\d{1,2}-\d{6,7})/g, (match) => {
+        const tel = match.replace(/-/g, "");
+        return `<a href="tel:${tel}" class="phone-link">${match}</a>`;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Update Category Filters Dynamically
+    function updateFilters() {
+      const buildings = Array.from(new Set(DIRECTORY_DATA.map(item => item.building))).filter(Boolean);
+      
+      // Update Dropdown
+      const currentSelected = buildingSelect.value;
+      buildingSelect.innerHTML = '<option value="ALL">แสดงทุกอาคารและหน่วยงานทั้งหมด</option>';
+      buildings.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        buildingSelect.appendChild(opt);
+      });
+      if (buildings.includes(currentSelected)) {
+        buildingSelect.value = currentSelected;
+      } else {
+        buildingSelect.value = "ALL";
+        activeBuilding = "ALL";
+      }
+
+      // Update Tabs
+      const allItems = [{ label: "ทั้งหมด", value: "ALL" }, ...buildings.map(b => ({ label: b, value: b }))];
+      buildingTabs.innerHTML = "";
+      allItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-tab" + (item.value === activeBuilding ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(item.value === activeBuilding));
+        btn.textContent = item.label;
+        btn.dataset.building = item.value;
+        btn.addEventListener("click", () => {
+          setBuildingFilter(item.value);
+        });
+        buildingTabs.appendChild(btn);
+      });
+
+      // Update Datalist for Forms
+      buildingDatalist.innerHTML = "";
+      buildings.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        buildingDatalist.appendChild(opt);
+      });
+    }
+
+    function setBuildingFilter(buildingValue) {
+      activeBuilding = buildingValue;
+      buildingSelect.value = buildingValue;
+      const tabButtons = buildingTabs.querySelectorAll(".menu-tab");
+      tabButtons.forEach(btn => {
+        const isSelected = btn.dataset.building === buildingValue;
+        btn.classList.toggle("active", isSelected);
+        btn.setAttribute("aria-selected", String(isSelected));
+      });
+      renderDirectory();
+    }
+
+    function normalizeSearchText(str) {
+      return String(str || "").toLowerCase().replace(/ชั้นที่\s*/g, "ชั้น ");
+    }
+
+    // Main render function
+    function renderDirectory() {
+      const q = normalizeSearchText(searchQuery.trim());
+      clearSearchBtn.hidden = searchQuery.trim().length === 0;
+
+      const filtered = DIRECTORY_DATA.filter(item => {
+        const matchBuilding = activeBuilding === "ALL" || item.building === activeBuilding;
+        if (!matchBuilding) return false;
+        if (!q) return true;
+
+        const haystack = normalizeSearchText(`${item.ext} ${item.dept} ${item.building} ${item.floor} ${item.note || ""}`);
+        return haystack.includes(q);
+      });
+
+      // Handle visibility of actions column in header
+      tableThActions.hidden = !isAdminMode;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        tableEl.hidden = true;
+        emptyState.hidden = false;
+        return;
+      }
+
+      tableEl.hidden = false;
+      emptyState.hidden = true;
+
+      tbody.innerHTML = filtered.map(item => {
+        const idAttr = item.id || '';
+        return `
+          <tr>
+            <td>
+              <div class="ext-cell-wrap">
+                <span class="ext-badge">${escapeHtml(item.ext)}</span>
+                <button type="button" class="btn-copy-ext" data-action="copy" data-ext="${escapeHtml(item.ext)}" title="คัดลอกหมายเลขภายใน" aria-label="คัดลอกหมายเลข ${escapeHtml(item.ext)}">📋</button>
+              </div>
+            </td>
+            <td>
+              <span class="dept-name">${escapeHtml(item.dept)}</span>
+              ${item.note ? `<span class="dept-sub">${formatNoteHtml(item.note)}</span>` : ""}
+            </td>
+            <td><span class="building-tag">${escapeHtml(item.building)}</span></td>
+            <td><span class="floor-text">${escapeHtml(item.floor)}</span></td>
+            ${isAdminMode ? `
+              <td>
+                <div class="row-actions">
+                  <button type="button" class="btn-action btn-edit" data-action="edit" data-id="${escapeHtml(idAttr)}">✏️ แก้ไข</button>
+                  <button type="button" class="btn-action btn-delete" data-action="delete" data-id="${escapeHtml(idAttr)}">❌ ลบ</button>
+                </div>
+              </td>
+            ` : ''}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (err) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          if (document.execCommand("copy")) {
+            showToast(successMsg);
+          } else {
+            alert("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง");
+          }
+        } catch (fallbackErr) {
+          alert("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง");
+        }
+        document.body.removeChild(temp);
+      }
+    }
+
+    // Event delegation for row copy/edit/delete buttons
+    tbody.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "copy") {
+        const ext = btn.dataset.ext || "";
+        copyToClipboard(ext, `คัดลอกเบอร์ภายใน ${ext} แล้ว`);
+        return;
+      }
+      const id = btn.dataset.id;
+      if (action === "edit") {
+        editRow(id);
+      } else if (action === "delete") {
+        deleteRow(id);
+      }
+    });
+
+    // Global action handlers
+    function editRow(id) {
+      const item = DIRECTORY_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      modalTitle.textContent = "แก้ไขข้อมูลหน่วยงาน";
+      formId.value = item.id;
+      formExt.value = item.ext || "";
+      formDept.value = item.dept || "";
+      formBuilding.value = item.building || "";
+      formFloor.value = item.floor || "";
+      formNote.value = item.note || "";
+
+      dataModal.hidden = false;
+    };
+
+    function deleteRow(id) {
+      const item = DIRECTORY_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      if (confirm(`คุณต้องการลบข้อมูลหน่วยงาน "${item.dept}" (เบอร์ภายใน: ${item.ext}) ใช่หรือไม่?`)) {
+        DIRECTORY_DATA = DIRECTORY_DATA.filter(x => x.id !== id);
+        saveData();
+        updateFilters();
+        renderDirectory();
+        showToast("ลบข้อมูลสำเร็จ");
+      }
+    };
+
+    function setAdminMode(enabled) {
+      isAdminMode = enabled;
+      adminToggleBtn.classList.toggle("active", isAdminMode);
+      adminToggleBtn.style.background = isAdminMode ? "var(--brand)" : "var(--brand-light)";
+      adminToggleBtn.style.color = isAdminMode ? "var(--brand-ink)" : "var(--brand-dark)";
+      adminBanner.hidden = !isAdminMode;
+      renderDirectory();
+      showToast(isAdminMode ? "เปิดโหมดจัดการข้อมูลแล้ว" : "ปิดโหมดจัดการข้อมูลแล้ว");
+    }
+
+    // Toggle Admin Mode (with passcode gate)
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdminMode) {
+        setAdminMode(false);
+        return;
+      }
+      if (sessionStorage.getItem("NANG_RONG_ADMIN_UNLOCKED") === "1") {
+        setAdminMode(true);
+        return;
+      }
+      authPasscode.value = "";
+      authError.hidden = true;
+      authModal.hidden = false;
+      authPasscode.focus();
+    });
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (authPasscode.value === ADMIN_PASSCODE) {
+        sessionStorage.setItem("NANG_RONG_ADMIN_UNLOCKED", "1");
+        authModal.hidden = true;
+        setAdminMode(true);
+      } else {
+        authError.hidden = false;
+        authPasscode.select();
+      }
+    });
+
+    authCloseBtn.addEventListener("click", () => authModal.hidden = true);
+    authCancelBtn.addEventListener("click", () => authModal.hidden = true);
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.hidden = true;
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // Add Modal Trigger
+    btnShowAddModal.addEventListener("click", () => {
+      modalTitle.textContent = "เพิ่มข้อมูลหน่วยงานใหม่";
+      dataForm.reset();
+      formId.value = "";
+      dataModal.hidden = false;
+    });
+
+    // Close Modals
+    modalCloseBtn.addEventListener("click", () => dataModal.hidden = true);
+    modalCancelBtn.addEventListener("click", () => dataModal.hidden = true);
+    dataModal.addEventListener("click", (e) => {
+      if (e.target === dataModal) dataModal.hidden = true;
+    });
+    backupModal.addEventListener("click", (e) => {
+      if (e.target === backupModal) backupModal.hidden = true;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!dataModal.hidden) dataModal.hidden = true;
+        if (!backupModal.hidden) backupModal.hidden = true;
+        if (!authModal.hidden) authModal.hidden = true;
+      }
+    });
+    
+    // Save Form (Add / Edit)
+    dataForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      
+      const idVal = formId.value;
+      const newItem = {
+        ext: formExt.value.trim(),
+        dept: formDept.value.trim(),
+        building: formBuilding.value.trim(),
+        floor: formFloor.value.trim() || "-",
+        note: formNote.value.trim() || undefined
+      };
+
+      if (!newItem.ext || !newItem.dept || !newItem.building) {
+        alert("กรุณากรอกข้อมูลสำคัญที่มีเครื่องหมายดอกจัน (*) ให้ครบถ้วน");
+        return;
+      }
+
+      if (idVal) {
+        // Edit Mode
+        const idx = DIRECTORY_DATA.findIndex(x => x.id === idVal);
+        if (idx !== -1) {
+          DIRECTORY_DATA[idx] = { ...DIRECTORY_DATA[idx], ...newItem };
+          showToast("อัปเดตข้อมูลหน่วยงานสำเร็จ");
+        }
+      } else {
+        // Add Mode
+        const newId = 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+        DIRECTORY_DATA.unshift({ id: newId, ...newItem });
+        showToast("เพิ่มข้อมูลหน่วยงานใหม่สำเร็จ");
+      }
+
+      saveData();
+      dataModal.hidden = true;
+      updateFilters();
+      renderDirectory();
+    });
+
+    // Backup & Import
+    btnShowBackup.addEventListener("click", () => {
+      backupTextarea.value = JSON.stringify(DIRECTORY_DATA, null, 2);
+      backupAlert.style.display = "none";
+      backupModal.hidden = false;
+    });
+
+    backupCloseBtn.addEventListener("click", () => backupModal.hidden = true);
+
+    btnDownloadJson.addEventListener("click", () => {
+      const exportData = DIRECTORY_DATA.map(({ ext, dept, building, floor, note }) => ({
+        ext,
+        dept,
+        building,
+        floor,
+        ...(note ? { note } : {})
+      }));
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "directory.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("ดาวน์โหลดไฟล์ directory.json แล้ว");
+    });
+
+    btnCopyBackup.addEventListener("click", () => {
+      backupTextarea.select();
+      copyToClipboard(backupTextarea.value, "คัดลอกข้อมูลรหัสสำรองไปยังคลิปบอร์ดแล้ว");
+    });
+
+    btnImportBackup.addEventListener("click", () => {
+      try {
+        const raw = backupTextarea.value.trim();
+        if (!raw) {
+          alert("กรุณาวางรหัสสำรองข้อมูล JSON ก่อนกู้คืน");
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          throw new Error("รูปแบบข้อมูลไม่ใช่แถวรายการที่ถูกต้อง");
+        }
+
+        // Validate basic keys
+        const validated = parsed.map((item, index) => {
+          if (!item.dept || !item.ext || !item.building) {
+            throw new Error(`ข้อมูลลำดับที่ ${index + 1} ขาดฟิลด์สำคัญ (ext, dept, building)`);
+          }
+          return {
+            id: item.id || ('item_' + Date.now() + '_' + index + '_' + Math.random().toString(36).substr(2, 5)),
+            ext: String(item.ext),
+            dept: String(item.dept),
+            building: String(item.building),
+            floor: String(item.floor || "-"),
+            note: item.note ? String(item.note) : undefined
+          };
+        });
+
+        if (confirm(`พบข้อมูลจำนวน ${validated.length} รายการ คุณต้องการเขียนทับข้อมูลทั้งหมดในระบบใช่หรือไม่?`)) {
+          DIRECTORY_DATA = validated;
+          saveData();
+          updateFilters();
+          renderDirectory();
+          backupModal.hidden = true;
+          showToast("นำเข้าข้อมูลสำเร็จแล้ว");
+        }
+      } catch (err) {
+        backupAlert.textContent = "เกิดข้อผิดพลาดในการนำเข้าข้อมูล: " + err.message;
+        backupAlert.style.backgroundColor = "var(--emergency-light)";
+        backupAlert.style.color = "var(--emergency)";
+        backupAlert.style.display = "block";
+      }
+    });
+
+    // Restore to Factory defaults
+    btnRestoreDefault.addEventListener("click", async () => {
+      if (confirm("⚠️ คำเตือน: คุณต้องการรีเซ็ตและลบข้อมูลที่แก้ไขทั้งหมด แล้วกลับไปใช้ข้อมูลตั้งต้นโรงพยาบาลใช่หรือไม่?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_VERSION_KEY);
+        localStorage.removeItem(STORAGE_EDITED_KEY);
+        await loadData(true);
+        updateFilters();
+        renderDirectory();
+        showToast("รีเซ็ตข้อมูลเป็นค่าตั้งต้นเรียบร้อยแล้ว");
+      }
+    });
+
+    // Search and filters
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderDirectory();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchInput.focus();
+      renderDirectory();
+    });
+
+    buildingSelect.addEventListener("change", (e) => {
+      setBuildingFilter(e.target.value);
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      setBuildingFilter("ALL");
+    });
+
+    // Init
+    (async function init() {
+      await loadData();
+      updateFilters();
+      renderDirectory();
+    })();
+
+    // Register Service Worker for PWA / offline support
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("SW registration skipped:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
